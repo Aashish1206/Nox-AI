@@ -1,6 +1,6 @@
-# jarvis-core
+# NOX AI
 
-Lightweight, portable, local-first Windows assistant designed to move cleanly between Windows laptops (ASUS TUF FX503VD and ASUS Vivobook S14) with minimal RAM footprint.
+Lightweight, portable, local-first Windows assistant designed to move cleanly between devices with minimal RAM footprint.
 
 ## Setup (Windows)
 
