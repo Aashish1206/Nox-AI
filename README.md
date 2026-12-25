@@ -6,22 +6,11 @@ A low-latency desktop AI voice assistant for Windows featuring a frameless PyQt6
 
 ## Highlights
 
-- **Unified Morphing Overlay (`overlay/edge_jarvis.py`)**
-  - Frameless pitch-black & crimson floating pill (`N`) that expands smoothly into a dynamic dialogue box (`OutCubic`, `260 ms`).
-  - Content-aware height scaling from compact (`136 px`) up to **~20 lines (`428 px`)** with a thin `4 px` custom scrollbar for longer replies.
-  - Anchor-locked dragging and resizing with **`(0, 0) px` drift** across collapsed and expanded states.
-  - **Voice-synced text reveal:** streamed tokens stay buffered behind `"Thinking..."` until the first audio chunk actually begins playing (or reveal immediately when muted).
-- **Low-Latency Voice Pipeline**
-  - **Groq-first LLM routing** (`openai/gpt-oss-20b`) with persistent `httpx.Client` connection pooling and automatic **Gemini fallback**.
-  - **First-sentence NDJSON streaming** (`POST /chat/stream`) dispatches the opening sentence/clause to TTS while the rest of the response is still generating.
-  - **In-memory TTS streaming** (`POST /voice/speak`) using `QBuffer` + a 64-entry RAM cache (`_MEMORY_TTS_CACHE`)—zero disk writes.
-  - **Dynamic RMS silence detection** automatically stops listening after a brief pause in speech (`1.0 s`) with a no-speech failsafe (`7.0 s`).
-- **Standalone Voice Studio (`voice_studio.bat`)**
-  - Standalone PyQt6 control panel to audition and live-tune **voice model, speed (`rate`), pitch, and volume**.
-  - Writes directly to `config/voice_settings.json`, applying changes to the next reply with zero restarts.
-  - Quick-switch **Voice** submenu right on the `N` pill's right-click menu.
-- **Silent Desktop Experience**
-  - Launchers (`start_jarvis.bat`, `restart_jarvis.bat`, `voice_studio.bat`) run via `pythonw.exe` with zero persistent CMD windows.
+- **Morphing Pill Overlay** — Frameless pitch-black & crimson `N` pill that expands smoothly (`260 ms`, `OutCubic`) to fit replies up to ~20 lines with zero anchor drift and voice-synced text reveal.
+- **Groq-First Streaming Pipeline** — NDJSON sentence streaming (`openai/gpt-oss-20b` + Gemini fallback) with persistent HTTP pooling, cutting cold voice-to-sound latency from `~4.9 s` to **`~2.5 s`**.
+- **In-Memory TTS & Silence Detection** — Edge-TTS playback via `QBuffer` + 64-entry RAM cache (zero disk writes) paired with dynamic RMS silence detection (`1.0 s` pause stop).
+- **Voice Studio** — Standalone PyQt6 panel to live-tune voice, speed, pitch, and volume without restarting, plus a quick-switch right-click menu on the pill.
+- **Silent Background Execution** — Launches and restarts cleanly via `pythonw.exe` with zero console windows.
 
 ---
 
